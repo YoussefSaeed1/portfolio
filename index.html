@@ -965,16 +965,9 @@ footer{border-top:1px solid var(--line);padding-block:48px 40px;background:linea
      repo:"https://github.com/YoussefSaeed1/powerbi-projects/tree/main/08-egypt-property-market"}
   ];
 
-  // Featured projects keep their curated order. Everything Load More reveals is sorted newest first by its "Mon YYYY" date,
-  // so Load More always shows the rest in date order whatever order the entries are written in (ties keep written order).
-  (function(){
-    var M={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
-    function t(p){ var m=/^(\w{3})\w*\s+(\d{4})$/.exec(p.d||""); return m&&m[1] in M ? +m[2]*12+M[m[1]] : 0; }
-    var feat=projects.filter(function(p){return p.feat;});
-    var rest=projects.filter(function(p){return !p.feat;}).map(function(p,i){return {p:p,i:i};})
-      .sort(function(a,b){return t(b.p)-t(a.p)||a.i-b.i;}).map(function(o){return o.p;});
-    projects.splice.apply(projects,[0,projects.length].concat(feat,rest));
-  })();
+  // Date key for "Mon YYYY" (bigger = newer). The page opens with the featured projects first; Load More switches to newest-first.
+  var MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+  function dateKey(p){ var m=/^(\w{3})\w*\s+(\d{4})$/.exec(p.d||""); return m&&m[1] in MON ? +m[2]*12+MON[m[1]] : 0; }
   var grid=document.getElementById("grid"), filters=document.getElementById("filters");
   grid.innerHTML = projects.map(function(p,i){
     var pages=p.imgs.length>1?p.imgs.length+' pages ⤢':'View ⤢';
@@ -1045,6 +1038,16 @@ footer{border-top:1px solid var(--line);padding-block:48px 40px;background:linea
   // A domain filter always shows every matching project, so pagination never hides a match.
   var FEATURED=projects.filter(function(p){return p.feat;}).length, BATCH=6, shown=FEATURED, curCat="All";
   var moreWrap=document.getElementById("moreWrap"), moreBtn=document.getElementById("loadMore"), moreStatus=document.getElementById("moreStatus");
+  // Featured-first order is the opening layout. The first Load More click drops it and shows every project newest first.
+  var baseOrder=[].slice.call(grid.children), dateSorted=false;
+  function setOrder(byDate){
+    var list=baseOrder.slice();
+    if(byDate) list=list.map(function(el,i){return {el:el,i:i};})
+      .sort(function(a,b){return dateKey(projects[+b.el.dataset.i])-dateKey(projects[+a.el.dataset.i])||a.i-b.i;})
+      .map(function(o){return o.el;});
+    list.forEach(function(el,i){ grid.appendChild(el); el.classList.toggle("feature",i===0); });
+    dateSorted=byDate;
+  }
   function render(){
     var cards=grid.children, total=cards.length;
     [].forEach.call(cards,function(el,i){
@@ -1061,10 +1064,11 @@ footer{border-top:1px solid var(--line);padding-block:48px 40px;background:linea
   }
   function apply(cat){
     [].forEach.call(filters.children,function(b){b.setAttribute("aria-pressed", b.dataset.cat===cat?"true":"false");});
-    curCat=cat; shown=FEATURED; render();
+    curCat=cat; shown=FEATURED; setOrder(false); render();
     try{ localStorage.setItem("ys-filter",cat); }catch(e){}
   }
   moreBtn.addEventListener("click",function(){
+    if(!dateSorted) setOrder(true);
     var first=shown; shown=Math.min(shown+BATCH,grid.children.length); render();
     var c=grid.children[first]; if(c) c.focus({preventScroll:true});
   });
