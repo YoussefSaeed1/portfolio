@@ -965,6 +965,16 @@ footer{border-top:1px solid var(--line);padding-block:48px 40px;background:linea
      repo:"https://github.com/YoussefSaeed1/powerbi-projects/tree/main/08-egypt-property-market"}
   ];
 
+  // Featured projects keep their curated order. Everything Load More reveals is sorted newest first by its "Mon YYYY" date,
+  // so Load More always shows the rest in date order whatever order the entries are written in (ties keep written order).
+  (function(){
+    var M={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+    function t(p){ var m=/^(\w{3})\w*\s+(\d{4})$/.exec(p.d||""); return m&&m[1] in M ? +m[2]*12+M[m[1]] : 0; }
+    var feat=projects.filter(function(p){return p.feat;});
+    var rest=projects.filter(function(p){return !p.feat;}).map(function(p,i){return {p:p,i:i};})
+      .sort(function(a,b){return t(b.p)-t(a.p)||a.i-b.i;}).map(function(o){return o.p;});
+    projects.splice.apply(projects,[0,projects.length].concat(feat,rest));
+  })();
   var grid=document.getElementById("grid"), filters=document.getElementById("filters");
   grid.innerHTML = projects.map(function(p,i){
     var pages=p.imgs.length>1?p.imgs.length+' pages ⤢':'View ⤢';
