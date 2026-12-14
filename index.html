@@ -301,6 +301,18 @@ section.page{padding-block:clamp(80px,11vw,140px)}
 .feat p{color:var(--muted);max-width:60ch}
 .feat blockquote{margin:4px 0;padding:4px 0 4px 16px;border-left:3px solid var(--green);font-family:var(--display);font-size:clamp(17px,1.8vw,21px);line-height:1.4;color:var(--ink)}
 @media (max-width:820px){.feat{grid-template-columns:1fr}.feat img{max-height:420px}}
+.feat.rev{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.feat.rev figure{order:2}
+.feat-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn.sm{font-size:16px;padding:11px 22px}
+.btn .play{width:20px;height:20px;border-radius:50%;background:#fff;color:var(--teal);display:inline-grid;place-items:center;font-size:10px;padding-left:2px}
+.btn .dur{opacity:.75;font-size:14px}
+.vmodal{position:fixed;inset:0;background:rgba(8,10,12,.86);display:none;place-items:center;z-index:200;padding:20px}
+.vmodal.open{display:grid}
+.vmodal .vbox{width:min(420px,92vw);aspect-ratio:9/16;max-height:88vh;background:#000;border-radius:16px;overflow:hidden}
+.vmodal iframe{width:100%;height:100%;border:0;display:block}
+.vmodal .x{position:absolute;top:14px;right:18px;color:#fff;font-size:32px;line-height:1;background:none;border:0;cursor:pointer}
+@media (max-width:820px){.feat.rev{grid-template-columns:1fr}.feat.rev figure{order:0}}
 
 .cnums{display:flex;gap:28px;flex-wrap:wrap;color:var(--muted);font-size:14.5px}
 .cnums b{font-family:var(--display);font-weight:700;font-size:clamp(26px,3vw,36px);margin-right:6px;vertical-align:-.1em}
@@ -780,6 +792,18 @@ footer{border-top:1px solid var(--line);padding-block:48px 40px;background:linea
   <div class="wrap">
     <div class="sec-head"><div><h2 class="gt">Community</h2><h3>Speaking, teaching and meetups</h3></div><p class="cnums"><span><b class="gt">15+</b> meetups organized</span><span><b class="gt">300+</b> learners taught</span></p></div>
     <article class="feat">
+      <figure><img src="img/devfest-panel.jpg" alt="Youssef Saeed speaking on the Data Careers in the AI Era panel at DevFest 6 October" loading="lazy" width="900" height="1200" style="object-position:55% 30%"></figure>
+      <div class="feat-body">
+        <span class="feat-ev"><svg class="ic"><use href="#i-gcp"/></svg>DevFest 6 October · ITI Smart Village · Dec 2026</span>
+        <span class="label">Panelist</span>
+        <h3>Data Careers in the AI Era: What's Next?</h3>
+        <p>A panel on how data roles are changing with AI, where newcomers should start, and what separates people who know the tools from people who solve real business problems.</p>
+        <blockquote>Tools change every day. Understanding the business is what lasts.</blockquote>
+        <div class="chips"><span class="chip">Data careers</span><span class="chip">AI era</span><span class="chip">Career shift</span><span class="chip">Business thinking</span></div>
+        <div class="feat-acts"><button type="button" class="btn primary sm" data-yt="2Z1LTfm-N5M"><span class="play" aria-hidden="true">&#9654;</span>Watch the interview <span class="dur">1:17</span></button></div>
+      </div>
+    </article>
+    <article class="feat rev">
       <figure><img src="img/io-panel.jpg" alt="Youssef Saeed speaking on the AI Without Limits panel at Google I/O Extended New Cairo" loading="lazy" width="900" height="999"></figure>
       <div class="feat-body">
         <span class="feat-ev"><svg class="ic"><use href="#i-gcp"/></svg>Google I/O Extended New Cairo · Aug 2026</span>
@@ -1288,6 +1312,18 @@ document.addEventListener("click", function (e) {
   e.preventDefault();
   Cal.ns.booking("modal", { calLink: "youssefsaeed", config: { layout: "month_view", theme: "dark" } });
 });
+</script>
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Interview video"><button type="button" class="x" aria-label="Close video">&times;</button><div class="vbox"></div></div>
+<script>
+(function(){
+  var m=document.getElementById('vmodal'),box=m.querySelector('.vbox');
+  function close(){m.classList.remove('open');box.innerHTML='';document.body.style.overflow='';}
+  document.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('click',function(){
+    box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&rel=0&playsinline=1" title="Interview video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    m.classList.add('open');document.body.style.overflow='hidden';});});
+  m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close();});
+})();
 </script>
 </body>
 </html>
