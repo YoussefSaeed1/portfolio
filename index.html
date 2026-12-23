@@ -195,6 +195,9 @@ section.page{position:relative;padding-block:clamp(72px,9vw,120px)}
 .chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink);white-space:nowrap;transition:background .25s,border-color .25s}
 .chip .ic{width:16px;height:16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.proj .chip.sm{font-size:11.5px;gap:4px;padding:3px 7px;margin-right:-2px;color:var(--muted);background:none}
+.proj .chip.sm .ic{width:12px;height:12px}
+.proj .chips .br{flex-basis:100%;height:2px}
 
 /* Works */
 .filters{display:flex;gap:8px;flex-wrap:wrap}
@@ -1020,7 +1023,7 @@ footer{position:relative;border-top:1px solid var(--line);margin-top:clamp(40px,
     {feat:1, t:"Intelligent Demand Forecasting & Inventory Optimisation", d:"Nov 2026", cat:"Machine Learning",
      q:"Does machine learning forecast daily retail demand better than simple baselines, and what would that mean for replenishment?",
      p:"Two public datasets: Store Item (500 regular series) and Walmart M5 (30,490 series, 68.8% of series-days with zero sales). Thirteen methods, from seasonal baselines and Croston/SBA/TSB to global Random Forest and LightGBM, forecast 28 days ahead at four expanding validation origins with leakage-safe features, and the frozen choice was scored once on a sealed holdout. LightGBM cut Store Item MAE to 5.43 from 12.81 for seasonal naive; on M5 the price-free Random Forest beat a 28-day moving average by only 1.7% (1.047 vs 1.066) and was worse on MASE. A lost-sales simulation of four replenishment policies showed that better forecasts did not reliably lower cost (hypothetical cost units, not savings). Includes a five-page Power BI report and a live Next.js, FastAPI and Supabase research app.",
-     tags:["Python","LightGBM","Random Forest","Power BI","Next.js · FastAPI"], vis:5,
+     tags:["Python","LightGBM","Random Forest","Power BI","Next.js · FastAPI"], key:["Python","LightGBM","Power BI"],
      models:[["LightGBM","selected · Store Item"],["Random Forest","selected · M5"],["Holt-Winters"],["Holt"],["Simple exponential smoothing"],["Croston"],["SBA"],["TSB"],["Seasonal naive","baseline"],["28-day moving average","baseline"],["Seasonal moving average","baseline"],["Naive","baseline"],["Zero forecast","baseline"],["ARIMA / SARIMA","subset only"]],
      stack:["Python","pandas","NumPy","scikit-learn","LightGBM","statsmodels","Power BI (DAX)","Next.js","FastAPI","PostgreSQL (Supabase)","Vercel"],
      imgs:["demand-forecasting","demand-forecasting-2","demand-forecasting-3","demand-forecasting-4","demand-forecasting-5"],
@@ -1029,14 +1032,14 @@ footer{position:relative;border-top:1px solid var(--line);margin-top:clamp(40px,
     {feat:1, t:"Yunex — From Raw Data to Trusted Insights", d:"Nov 2026", cat:"Data Engineering",
      q:"An end-to-end data platform that transforms fragmented raw data into reliable, analytics-ready datasets through visual pipelines, automated quality checks, and built-in data lineage.",
      p:"Design, transform, validate, and explore data workflows in one unified experience — from Bronze ingestion to Silver transformations and Gold analytics. What runs where: the live demo compiles each pipeline to SQL and runs it in your browser with DuckDB-WASM, with no backend; it publishes Bronze, Silver and Gold outputs with a manifest (inputs, schema, row count and a SHA-256 content hash), builds lineage from those manifests, and blocks any output that fails an error-severity quality rule. The full platform's separate engine is built on Python, DuckDB and dbt Core; the demo shows earlier runs of that engine as read-only history and does not execute it. Synthetic data only.",
-     tags:["Python","DuckDB","SQL","React","TypeScript","DuckDB-WASM","dbt Core"], vis:7,
+     tags:["Python","DuckDB","SQL","React","TypeScript","DuckDB-WASM","dbt Core"], key:["Python","SQL","dbt Core"],
      stack:["DuckDB-WASM","SQL","TypeScript","React","React Flow","IndexedDB","Vite","Playwright","Python","DuckDB","dbt Core","Vercel"],
      imgs:["yunex","yunex-2","yunex-3","yunex-4","yunex-5","yunex-6"],
      demo:"https://yunex-cloud.vercel.app/", demoLabel:"Live Demo"},
     {feat:1, t:"Supply Chain Planning | MRP & MPS Control Tower", d:"Oct 2026", cat:"Supply Chain",
      q:"Which material shortages will block production, and which purchase orders must be placed first?",
      p:"21 of 65 materials face a shortage, 9 of them critical, and 21 recommended POs should already have been placed. Material limits cut executable production to 95.9% of the plan, and line P2-B peaks at 119% capacity in W07. Nine pages trace demand through the MPS, BOM explosion and MRP net requirements to shortages, procurement and capacity, with global filters and drill-downs; planned and executable production are kept separate. Data model: 26 finished goods, 65 materials, 3 plants, 9 lines, 18 suppliers and 36 weekly buckets. Synthetic data used for demonstration purposes only.",
-     tags:["Claude Dashboard","Python","D3.js","MRP / MPS","Data Modeling"], vis:5,
+     tags:["Claude Dashboard","Python","D3.js","MRP / MPS","Data Modeling"], key:["Claude Dashboard","Python","Data Modeling"],
      imgs:["scm","scm-2","scm-3","scm-4","scm-5"],
      demo:"/demos/supply-chain/",
      link:"https://github.com/YoussefSaeed1/supply-chain-planning-control-tower"},
@@ -1126,9 +1129,9 @@ footer{position:relative;border-top:1px solid var(--line);margin-top:clamp(40px,
       '<span class="viz"><img src="img/'+p.imgs[0]+'.jpg" alt="'+p.t+(p.demo?' dashboard':p.link?' charts':' Power BI dashboard')+'" loading="lazy"><span class="open">'+pages+'</span>'+'</span>'+
       '<div class="proj-body"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="cat">'+p.cat+'</span><time>'+p.d+'</time></div>'+
       '<h4>'+p.t+'</h4>'+(p.sub?'<span class="sub">'+p.sub+'</span>':'')+'<p>'+p.q+'</p>'+
-      '<div class="chips">'+p.tags.slice(0,p.vis||3).map(function(t){return '<span class="chip">'+ic(TAGICON[t])+t+'</span>';}).join('')+
+      '<div class="chips">'+(p.key||p.tags.slice(0,3)).map(function(t){return '<span class="chip sm">'+ic(TAGICON[t])+t+'</span>';}).join('')+'<i class="br"></i>'+
       (p.link?'<a class="chip" href="'+p.link+'" target="_blank" rel="noopener" data-ext style="text-decoration:none">'+ic("github")+'Code ↗</a>':'')+
-      (p.demo?'<a class="chip demo" href="'+p.demo+'" target="_blank" rel="noopener" data-ext style="text-decoration:none">'+ic("external")+(p.demoLabel||'View Interactive Dashboard')+' ↗</a>':'')+
+      (p.demo?'<a class="chip demo" href="'+p.demo+'" target="_blank" rel="noopener" data-ext style="text-decoration:none">'+ic("external")+(p.demoLabel||'Live Demo')+' ↗</a>':'')+
       (p.repo?'<a class="chip" href="'+p.repo+'" target="_blank" rel="noopener" data-ext style="text-decoration:none">'+ic("github")+'Project ↗</a>':'')+'</div></div></div>';
   }).join('');
 
@@ -1153,9 +1156,9 @@ footer{position:relative;border-top:1px solid var(--line);margin-top:clamp(40px,
       '<h4>The problem</h4><p>'+esc(b.p)+'</p>'+
       '<h4>What the data showed</h4><ul>'+b.i.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'+
       '<div class="bf-dec"><h4>The decision</h4><p>'+esc(b.d)+'</p></div>'+(b.n?'<p class="bf-note">'+esc(b.n)+'</p>':'')+
-      '<div class="chips bf-links">'+link(p.demo,"external",p.demoLabel||"View Interactive Dashboard"," demo")+link(p.link,"github","Code")+link(p.repo,"github","Project")+'</div>'+
+      '<div class="chips bf-links">'+link(p.demo,"external",p.demoLabel||"Live Demo"," demo")+link(p.link,"github","Code")+link(p.repo,"github","Project")+'</div>'+
       '<details class="bf-how"><summary>How it was built</summary><p>'+esc(p.p)+'</p>'+list("Models",p.models,function(x){return chip(x,false);})+
-      list("Stack",p.stack||p.tags,function(t){return '<span class="chip">'+ic(TAGICON[t])+esc(t)+'</span>';})+'</details>';
+      list("Tools",p.stack||p.tags,function(t){return '<span class="chip">'+ic(TAGICON[t])+esc(t)+'</span>';})+'</details>';
     el.scrollTop=0; document.getElementById("lbMain").scrollTop=0; }
   function setZoom(on){ document.getElementById("lbMain").classList.toggle("wide",on); var z=document.getElementById("lbZoom"); z.setAttribute("aria-pressed",String(on)); z.textContent=on?"Show brief":"Enlarge ⤢"; }
   document.getElementById("lbZoom").addEventListener("click",function(){ setZoom(!document.getElementById("lbMain").classList.contains("wide")); });
