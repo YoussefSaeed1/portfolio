@@ -743,7 +743,7 @@ footer{position:relative;border-top:1px solid var(--line);margin-top:clamp(40px,
 <section id="works" class="page">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><h2 class="gt">My Works</h2><h3>Data, analytics and ML solutions built around business challenges</h3></div>
+      <div><h2 class="gt">My Works</h2><h3>Data, analytics, AI &amp; ML solutions built around business challenges</h3></div>
       <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
     </div>
     <div class="grid" id="grid"></div>
@@ -1031,7 +1031,7 @@ footer{position:relative;border-top:1px solid var(--line);margin-top:clamp(40px,
     {feat:1, t:"Governed Analytics Agent", d:"Dec 2026", cat:"AI & Machine Learning",
      q:"Does a semantic layer make an AI agent's answers more trustworthy?",
      p:"Two agents share one LLM (Gemini free tier, gemini-3.5-flash-lite), one prompt and the same business context. Agent A writes read-only DuckDB SQL; Agent B can only call 10 metrics defined in a YAML semantic layer, which compiles each request to SQL and rejects unknown metrics, dimensions or filter values. 50 questions (34 covered by the metrics, 8 answerable only with SQL, 8 the data cannot answer) and their gold answers were committed before any agent code. Each question ran 3 times, 150 runs per agent, and every run is scored correct, declined or wrong; the demo shows every recorded run and trace. Synthetic data from the Supply Chain Control Tower project.",
-     tags:["LLM Evaluation","Semantic Layer","Data Governance","Python","DuckDB","Gemini API"], key:["LLM Evaluation","Semantic Layer","Data Governance"],
+     tags:["LLM Evaluation","Semantic Layer","Data Governance","Python","DuckDB","Gemini API"], key:["LLM Evaluation","Semantic Layer","Governance"],
      stack:["Python","DuckDB","YAML semantic layer","Gemini API","pytest","Vercel"],
      imgs:["governed-agent"],
      demo:"demos/governed-agent/", demoLabel:"Recorded Demo"},
@@ -1089,7 +1089,7 @@ footer{position:relative;border-top:1px solid var(--line);margin-top:clamp(40px,
      p:"Real UN Comtrade data, 2018 to September 2025, built on the total rows only so nothing is double-counted. In January to September 2025 imports were $50.5M, down 16.5% on the same months of 2024, and Belgium (43%) and Switzerland (26%) supplied most of it.",
      tags:["Power BI","Power Query","Data quality"], imgs:["pharma","pharma-2","pharma-3","pharma-4"],
      repo:"https://github.com/YoussefSaeed1/powerbi-projects/tree/main/02-pharma-trade-intelligence-egypt"},
-    {feat:1, t:"Motor Insurance Portfolio", d:"Jan 2026", cat:"Insurance",
+    {t:"Motor Insurance Portfolio", d:"Jan 2026", cat:"Insurance",
      q:"Which customer segments should be repriced, and by how much?",
      p:"41,248 policies of a fictional motor insurer, 2023 to 2025 (sample data). The 2025 loss ratio rose to 66.2% from 58.9% because the average claim cost jumped 21% while premiums rose 3%; the combined ratio of 92.9% still leaves a profit. Drivers aged 18–25 run at a 110.7% loss ratio, theft is 6% of claims but 35% of the cost, and online customers are the most profitable but the least likely to renew.",
      tags:["Power BI","Power Query","DAX"], imgs:["insurance","insurance-2","insurance-3","insurance-4","insurance-5"],
